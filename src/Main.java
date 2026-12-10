@@ -1,6 +1,8 @@
 import java.util.Locale;
 
+/** Runs the student management demonstration and array analyses. */
 public class Main {
+    /** Starts the demonstration program. */
     public static void main(String[] args) {
         Locale.setDefault(Locale.US);
         Student[] students = {
@@ -11,17 +13,27 @@ public class Main {
             new Student("Dana Omar", "S005", "Information Systems")
         };
 
-        students[0].updateGPA(3.80); students[0].addCredits(54);
-        students[1].updateGPA(3.20); students[1].addCredits(48);
-        students[2].updateGPA(3.60); students[2].addCredits(60);
-        students[3].updateGPA(2.90); students[3].addCredits(36);
-        students[4].updateGPA(3.95); students[4].addCredits(42);
+        students[0].updateGPA(3.80);
+        students[0].addCredits(54);
+        students[1].updateGPA(3.20);
+        students[1].addCredits(48);
+        students[2].updateGPA(3.60);
+        students[2].addCredits(60);
+        students[3].updateGPA(2.90);
+        students[3].addCredits(36);
+        students[4].updateGPA(3.95);
+        students[4].addCredits(42);
 
         System.out.println("=== Student Management System ===");
-        for (Student student : students) System.out.println(student);
+        for (Student student : students) {
+            System.out.println(student);
+        }
 
-        Course course = new Course("Object-Oriented Programming", "Instructor Name", students.length);
-        for (int i = 0; i < students.length; i++) course.addStudent(students[i], i);
+        Course course = new Course(
+                "Object-Oriented Programming", "Dr. Aigerim Sadykova", students.length);
+        for (int i = 0; i < students.length; i++) {
+            course.addStudent(students[i], i);
+        }
 
         System.out.println("\n=== Course Summary ===");
         System.out.println(course);
@@ -32,32 +44,60 @@ public class Main {
         System.out.println("Top GPA student: " + getTopStudent(students).getName());
         System.out.println("Honors students: " + countHonors(students));
         System.out.println("Total credits: " + totalCredits(students));
+
+        demonstrateGpaValidation(students[0]);
     }
 
-    public static Student getTopStudent(Student[] arr) {
-        validateArray(arr);
+    /** @return the student with the highest GPA, or null when no students are present */
+    public static Student getTopStudent(Student[] students) {
+        validateArray(students);
         Student top = null;
-        for (Student student : arr) {
-            if (student != null && (top == null || student.getGpa() > top.getGpa())) top = student;
+        for (Student student : students) {
+            if (student != null && (top == null || student.getGpa() > top.getGpa())) {
+                top = student;
+            }
         }
         return top;
     }
 
-    public static int countHonors(Student[] arr) {
-        validateArray(arr);
+    /** @return the number of non-null students who meet the honors GPA threshold */
+    public static int countHonors(Student[] students) {
+        validateArray(students);
         int count = 0;
-        for (Student student : arr) if (student != null && student.isHonors()) count++;
+        for (Student student : students) {
+            if (student != null && student.isHonors()) {
+                count++;
+            }
+        }
         return count;
     }
 
-    public static int totalCredits(Student[] arr) {
-        validateArray(arr);
+    /** @return the sum of credits for all non-null students */
+    public static int totalCredits(Student[] students) {
+        validateArray(students);
         int total = 0;
-        for (Student student : arr) if (student != null) total += student.getCredits();
+        for (Student student : students) {
+            if (student != null) {
+                total += student.getCredits();
+            }
+        }
         return total;
     }
 
-    private static void validateArray(Student[] arr) {
-        if (arr == null) throw new IllegalArgumentException("Student array cannot be null.");
+    /** Shows that invalid GPA input is rejected without stopping the program. */
+    private static void demonstrateGpaValidation(Student student) {
+        System.out.println("\n=== Validation Example ===");
+        try {
+            student.updateGPA(5.2);
+        } catch (IllegalArgumentException exception) {
+            System.out.println("Invalid GPA handled: " + exception.getMessage());
+        }
+    }
+
+    /** Rejects a missing student array before an analysis begins. */
+    private static void validateArray(Student[] students) {
+        if (students == null) {
+            throw new IllegalArgumentException("Student array cannot be null.");
+        }
     }
 }
