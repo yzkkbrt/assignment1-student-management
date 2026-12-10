@@ -65,9 +65,9 @@ The screenshot below shows the console output produced by the program.
 
 ## Reflection
 
-Работая над проектом, я научилась распределять задачи между классами и использовать массив объектов для хранения студентов. Я попрактиковалась в циклах и отдельных методах для расчёта среднего GPA, поиска студентки с наибольшим количеством кредитов и анализа массива студентов.
+Working on this project taught me how to divide responsibilities between classes and use an object array to store student records. I practiced using loops and separate methods to calculate the average GPA, find the student with the most credits, and analyze the student array.
 
-Сложнее всего было правильно обрабатывать пустые ячейки массива и не допускать некорректные значения GPA, кредитов и индексов. Проверки помогли избежать неверных результатов. Инкапсуляция оказалась полезной: приватные поля нельзя случайно изменить напрямую, а геттеры и сеттеры позволяют контролировать изменение данных.
+The most challenging part was handling empty array positions and preventing invalid GPA, credit, and index values. Validation helped avoid incorrect results. I also learned how encapsulation protects data: private fields cannot be changed directly, while getters and setters provide controlled access.
 
 ## Repository Structure
 
