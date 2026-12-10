@@ -58,3 +58,10 @@ assignment1-student-management/
 ## Git Workflow
 
 The project is maintained in GitHub with focused commits for the `Student` class, course logic, and demonstration program. The README documents the project, design, and steps to compile and run it.
+
+
+## Program Output Screenshot
+
+The screenshot below demonstrates the output of the program.
+
+![Console output showing student records, course summary, and array analysis](docs/screenshots/program-output.png)
