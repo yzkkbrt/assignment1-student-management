@@ -15,11 +15,11 @@ This Java console application stores student records and summarizes course and c
 
 ### `Course`
 
-`Course` stores its name, instructor, and a fixed-size `Student[]`. `addStudent` checks the index and student value. `courseAverageGPA` ignores empty positions, and `highestCreditStudent` returns the enrolled student with the most credits (or `null` if no students are enrolled). `getStudents` returns a copy of the array.
+`Course` stores a course name, instructor name, and fixed-size `Student[]` array. `addStudent` checks the index and student value. `courseAverageGPA` ignores empty positions, while `highestCreditStudent` returns the enrolled student with the most credits (or `null` when the course is empty). `getStudents` returns a copy of the array.
 
 ### `Main`
 
-The driver creates five students, assigns GPAs and credits, prints each record, adds students to a course, and displays the course average and highest-credit student. Three static methods analyze the array: `getTopStudent`, `countHonors`, and `totalCredits`.
+The program creates five students, assigns their GPAs and credits, prints each record, adds students to a course, and displays the course GPA average and the student with the most credits. Three static methods analyze the student array: `getTopStudent`, `countHonors`, and `totalCredits`.
 
 ## Compile and Run
 
@@ -35,13 +35,13 @@ The program is console-based and has no external dependencies.
 
 ## Sample Results
 
-The demonstration data produces a course average GPA of **3.49**, identifies **Mira Askar** as the student with the most credits, identifies **Dana Omar** as the top GPA student, counts **3** honors students, and reports **240** total credits.
+For the included demonstration data, the course GPA average is 3.49. Mira Askar has the most credits, Dana Omar has the highest GPA, three students meet the honors threshold, and the students have 240 credits in total.
 
 ## Reflection
 
-Работая над проектом, я научилась распределять задачи между классами и использовать массив объектов для хранения студентов. Ещё я попрактиковалась в циклах и отдельных методах для расчёта среднего GPA, поиска студентки с наибольшим количеством кредитов и анализа массива студентов.
+Работая над проектом, я научилась распределять задачи между классами и хранить студентов в массиве объектов. Я попрактиковалась в использовании циклов и отдельных методов для вычисления среднего балла, поиска студентки с наибольшим количеством кредитов и анализа массива студентов.
 
-Сложнее всего было учесть пустые ячейки массива и не допустить некорректные значения GPA, кредитов и индексов. Проверки помогли избежать неверных результатов. Инкапсуляция оказалась полезной: приватные поля нельзя случайно изменить напрямую, а геттеры и сеттеры позволяют контролировать изменения данных.
+Сложнее всего мне было правильно обрабатывать пустые ячейки массива и не допускать некорректные значения GPA, количества кредитов и индексов. Проверки помогли избежать неверных результатов. Я также лучше поняла пользу инкапсуляции: закрытые поля нельзя случайно изменить напрямую, а геттеры и сеттеры позволяют контролировать изменение данных.
 
 ## Repository Structure
 
@@ -51,17 +51,19 @@ assignment1-student-management/
 │   ├── Student.java
 │   ├── Course.java
 │   └── Main.java
+├── docs/
+│   └── screenshots/
+│       └── program-output.png
 ├── README.md
 └── .gitignore
 ```
 
 ## Git Workflow
 
-The project is maintained in GitHub with focused commits for the `Student` class, course logic, and demonstration program. The README documents the project, design, and steps to compile and run it.
-
+The project is maintained in GitHub with separate commits for the student class, course logic, demo program, and documentation. This README describes the project structure and how to compile and run the program.
 
 ## Program Output Screenshot
 
-The screenshot below demonstrates the output of the program.
+The screenshot below shows the program output.
 
 ![Console output showing student records, course summary, and array analysis](docs/screenshots/program-output.png)
